@@ -29,3 +29,9 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/daemon
+            ~/.gradle/native
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/build.gradle.kts', 'settings.gradle.kts', 'gradle.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - run: nix develop --command gradle --no-daemon build
