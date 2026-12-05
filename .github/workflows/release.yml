@@ -73,3 +73,17 @@ jobs:
             build/release-assets/
           cd build/release-assets
 
+          sha256sum \
+            "typejava-$VERSION.jar" \
+            "typejava-$VERSION-sources.jar" \
+            "typejava-$VERSION-javadoc.jar" \
+            "typejava-$VERSION-all.jar" \
+            > SHA256SUMS
+
+          prerelease=()
+          if [[ "$VERSION" == *-* ]]; then
+            prerelease+=(--prerelease)
+          fi
+
+          gh release create "$GITHUB_REF_NAME" \
+            "typejava-$VERSION.jar" \
