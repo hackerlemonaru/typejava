@@ -62,3 +62,9 @@ jobs:
           -Pversion="$VERSION"
 
       - name: Create GitHub release
+        shell: bash
+        run: |
+          mkdir -p build/release-assets
+          cp \
+            "lib/build/libs/typejava-$VERSION.jar" \
+            "lib/build/libs/typejava-$VERSION-sources.jar" \
