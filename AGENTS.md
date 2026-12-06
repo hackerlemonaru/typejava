@@ -23,3 +23,18 @@ Do not grow `README.md` into a language or integration manual; extend the approp
 
 ## Modules
 
+- `:lib` — compiler, runtime, and public `TypeJava` compile/run API. This is the only published
+  module.
+- `:cli` — command-line entry point, thin CLI jar, and self-contained fat jar. Depends on `:lib`.
+- `:examples` — runnable public-API demos. Depends only on `:lib`.
+- `:benchmarks` — JMH harness comparing TypeJava with plain Java, Groovy, BeanShell, and Rhino.
+  Depends on `:lib` plus benchmark-only language runtimes.
+
+Dependency direction is `:cli -> :lib`, `:examples -> :lib`, and `:benchmarks -> :lib`. `:lib` must
+not depend on any of them. Do not publish `:cli`, `:examples`, or `:benchmarks` yet. Groovy,
+BeanShell, and Rhino must stay `implementation` dependencies of `:benchmarks` and must never appear
+in `:lib` or its published POM.
+
+## Commands
+
+Use the Nix dev shell:
