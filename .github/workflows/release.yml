@@ -87,3 +87,11 @@ jobs:
 
           gh release create "$GITHUB_REF_NAME" \
             "typejava-$VERSION.jar" \
+            "typejava-$VERSION-sources.jar" \
+            "typejava-$VERSION-javadoc.jar" \
+            "typejava-$VERSION-all.jar" \
+            SHA256SUMS \
+            --title "TypeJava $VERSION" \
+            --generate-notes \
+            --verify-tag \
+            "${prerelease[@]}"
