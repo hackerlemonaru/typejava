@@ -98,3 +98,12 @@ The CLI fat jar is built by the `:cli:cliJar` task and attached to `:cli:assembl
 `gradle build` includes it. Never make the `:lib` jar fat: its POM declares ASM as a normal
 dependency.
 
+The published Maven coordinates stay `cc.kilonode:typejava:<version>` even though the module
+directory is `lib`. Do not publish under `cc.kilonode:lib`.
+
+Version resolution:
+
+- Release CI passes `-Pversion=<tag-version>`.
+- Local builds fall back to `VERSION_NAME` in `gradle.properties`.
+- Never mutate `gradle.properties` in CI to set a release version.
+
