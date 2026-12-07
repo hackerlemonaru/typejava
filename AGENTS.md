@@ -72,3 +72,18 @@ nix develop --command gradle :benchmarks:jmh
 ```
 
 Run a single benchmark:
+
+```bash
+nix develop --command gradle :benchmarks:jmh --args="LogClassificationBenchmark.typeJava"
+```
+
+Update lexer snapshots when token output intentionally changes:
+
+```bash
+nix develop --command env UPDATE_SNAPSHOTS=true \
+  gradle :lib:test --tests 'cc.kilonode.typejava.lexer.LexerSnapshotTest' --rerun-tasks
+```
+
+Always run `nix develop --command gradle build` before finishing a change.
+
+## Build outputs
