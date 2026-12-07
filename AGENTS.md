@@ -38,3 +38,11 @@ in `:lib` or its published POM.
 ## Commands
 
 Use the Nix dev shell:
+
+```bash
+nix develop --command gradle check
+nix develop --command gradle build
+```
+
+`build` runs all module tests, produces the thin library jar, sources/javadoc jars, and the fat CLI
+jar.
