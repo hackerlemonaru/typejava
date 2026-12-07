@@ -87,3 +87,14 @@ nix develop --command env UPDATE_SNAPSHOTS=true \
 Always run `nix develop --command gradle build` before finishing a change.
 
 ## Build outputs
+
+- `lib/build/libs/typejava-<version>.jar` — thin library jar for Maven consumers
+- `lib/build/libs/typejava-<version>-sources.jar`
+- `lib/build/libs/typejava-<version>-javadoc.jar`
+- `cli/build/libs/typejava-<version>-all.jar` — self-contained CLI jar
+- `examples/build/libs/typejava-examples-<version>.jar` — examples module
+
+The CLI fat jar is built by the `:cli:cliJar` task and attached to `:cli:assemble`, so root
+`gradle build` includes it. Never make the `:lib` jar fat: its POM declares ASM as a normal
+dependency.
+
