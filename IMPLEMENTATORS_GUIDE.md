@@ -29,3 +29,11 @@ TypeJava.run("console.log(\"hello\");", Environment.standard());
 `Environment.standard()` binds `TjArray` and `TjMap` and writes `console.log` output to
 `System.out`. Build a custom environment when you need different output, records, export contracts,
 or native types.
+
+### Custom environment and output
+
+`Io` receives already formatted console lines. It has a default `println` method, so implementations
+are usually anonymous classes:
+
+```java
+List<String> lines = new ArrayList<>();
