@@ -37,3 +37,11 @@ are usually anonymous classes:
 
 ```java
 List<String> lines = new ArrayList<>();
+
+Environment environment =
+    TypeJava.environment()
+        .io(
+            new Io() {
+              @Override
+              public void println(String line) {
+                lines.add(line);
