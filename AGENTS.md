@@ -123,3 +123,12 @@ Tag format: `typejava-vX.Y.Z` (full SemVer; prerelease suffixes are allowed, e.g
 
 ```bash
 git tag typejava-v0.2.0
+git push origin typejava-v0.2.0
+```
+
+`.github/workflows/release.yml`:
+
+1. Validates the tag against `typejava-vX.Y.Z`.
+2. Requires the tagged commit to be on `main`.
+3. Runs `gradle build :lib:publish -Pversion=<version>`.
+4. Publishes only `cc.kilonode:typejava:<version>` to GitHub Packages.
