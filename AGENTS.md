@@ -171,3 +171,6 @@ present and the version is not a `-SNAPSHOT`. This prevents accidental snapshot 
   array/map literals, optional properties, `undefined`, general unions, type switches, or generic
   functions/methods.
 - Compilation is fail-fast; no error recovery or warnings.
+- Examples must not depend on test fixtures or compiler internals.
+- Do not add source comments unless requested.
+- Do not commit unless the user explicitly asks.
