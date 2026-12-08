@@ -107,3 +107,12 @@ Version resolution:
 - Local builds fall back to `VERSION_NAME` in `gradle.properties`.
 - Never mutate `gradle.properties` in CI to set a release version.
 
+## CI
+
+`.github/workflows/ci.yml` runs on pull requests and pushes to `main` only. It runs
+`gradle --no-daemon build`, caches Gradle state, and cancels superseded runs. There are no
+snapshot-building or snapshot-publishing workflows.
+
+## Releases
+
+Only tagged commits are published. Internal release rule: **no snapshots, no per-commit packages,
