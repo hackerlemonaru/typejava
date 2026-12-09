@@ -94,3 +94,9 @@ for (Diagnostic diagnostic : diagnostics) {
       diagnostic.line() + ":" + diagnostic.column() + " " + diagnostic.message());
 }
 ```
+
+An empty list means the program passed the full compile pipeline and would compile. The current
+compiler is fail-fast, so the list contains at most one diagnostic, but callers should treat it as a
+list because later versions may report more. A successful check does not run top-level statements,
+and the program may still fail at runtime.
+
