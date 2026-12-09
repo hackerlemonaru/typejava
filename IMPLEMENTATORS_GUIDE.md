@@ -57,3 +57,8 @@ TypeJava.run("console.log(\"hello\", 42);", environment);
 types. `withArray()` and `withMap()` can be used separately.
 
 ### Compile once, instantiate many times
+
+```java
+CompiledProgram program = TypeJava.compile(source, environment);
+
+program.run();  // creates and runs one instance
