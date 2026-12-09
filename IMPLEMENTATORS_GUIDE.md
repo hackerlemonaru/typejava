@@ -62,3 +62,12 @@ types. `withArray()` and `withMap()` can be used separately.
 CompiledProgram program = TypeJava.compile(source, environment);
 
 program.run();  // creates and runs one instance
+program.run();  // creates a separate instance with fresh top-level state
+```
+
+`CompiledProgram` is immutable and can be shared between threads. `run()` is a convenience that
+instantiates a program and discards the instance.
+
+Use `instantiate()` when you need to call into the program:
+
+```java
