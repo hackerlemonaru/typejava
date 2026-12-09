@@ -83,3 +83,14 @@ no explicit close operation.
 `IOException` if the file cannot be read.
 
 ### Check without running
+
+Use `check` to validate source without creating or running a program instance. This is useful for
+editor diagnostics and save-time validation:
+
+```java
+List<Diagnostic> diagnostics = TypeJava.check(source, environment);
+for (Diagnostic diagnostic : diagnostics) {
+  System.out.println(
+      diagnostic.line() + ":" + diagnostic.column() + " " + diagnostic.message());
+}
+```
