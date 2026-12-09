@@ -100,3 +100,8 @@ compiler is fail-fast, so the list contains at most one diagnostic, but callers 
 list because later versions may report more. A successful check does not run top-level statements,
 and the program may still fail at runtime.
 
+`checkFile(Path, Environment)` reads and checks a `.tj` file. It also returns diagnostics and throws
+`IOException` if the file cannot be read.
+
+### Public API at a glance
+
