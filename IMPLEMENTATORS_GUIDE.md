@@ -105,3 +105,12 @@ and the program may still fail at runtime.
 
 ### Public API at a glance
 
+| API | Purpose |
+|---|---|
+| `TypeJava.run(source, environment)` | Compile and run one instance. |
+| `TypeJava.compile(source, environment)` | Parse, check, and generate bytecode once. |
+| `TypeJava.check(source, environment)` | Validate without running; returns diagnostics. |
+| `TypeJava.checkFile(path, environment)` | Read and validate a `.tj` file; returns diagnostics. |
+| `TypeJava.runFile(path, environment)` | Read, compile, and run a `.tj` file. |
+| `CompiledProgram.run()` | Instantiate and run, discarding the instance. |
+| `CompiledProgram.instantiate()` | Create an isolated `ProgramInstance`. |
