@@ -71,3 +71,15 @@ instantiates a program and discards the instance.
 Use `instantiate()` when you need to call into the program:
 
 ```java
+ProgramInstance first = program.instantiate();
+ProgramInstance second = program.instantiate();
+```
+
+Each instance has its own copy of top-level variables. A `ProgramInstance` is not thread-safe;
+create one instance per thread, or synchronize access. Instances are reclamation-managed; there is
+no explicit close operation.
+
+`runFile(Path, Environment)` is a convenience for reading a source file and running it. It throws
+`IOException` if the file cannot be read.
+
+### Check without running
