@@ -139,3 +139,14 @@ public interface LogApi {
 ```
 
 ```java
+Environment environment =
+    TypeJava.environment()
+        .record(Payload.class)
+        .exports(LogApi.class)
+        .build();
+```
+
+The record's simple name becomes the TypeJava type name. TypeJava source can use `Payload` directly,
+without declaring it:
+
+```ts
