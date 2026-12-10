@@ -164,3 +164,13 @@ export function invocationCount(): number {
 
 The source may also redeclare the record as an identical readonly object type. A different
 redeclaration is a compile error; the bound Java record remains authoritative.
+
+### Call exports
+
+```java
+CompiledProgram program = TypeJava.compile(source, environment);
+ProgramInstance instance = program.instantiate();
+
+LogApi api = instance.exports(LogApi.class);
+Payload result = api.analyzeLog(new Payload(0));
+
