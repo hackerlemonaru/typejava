@@ -206,3 +206,15 @@ Java interface method is a compile error, not a runtime surprise.
 - The record must not declare type parameters.
 - Record component names become TypeJava field names.
 - Bound records must have unique simple names; the simple name is the TypeJava type name.
+- A record nested inside another record must also be bound.
+- Record components can use `double`, `int`, `boolean`, `String`, `Double`, `Boolean`, or another
+  bound record.
+- Non-null reference components are validated recursively when a record crosses an export
+  parameter boundary. Nullable components are allowed to be null.
+- Record-backed TypeJava fields are readonly.
+
+Annotate a record component with `@MaybeNull` to map a reference component to `T | null`:
+
+```java
+public record Labeled(double value, @MaybeNull String label) {}
+```
