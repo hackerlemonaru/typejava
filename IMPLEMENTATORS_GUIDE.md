@@ -193,3 +193,16 @@ functions are allowed.
 Exported functions must use types that can cross the host boundary:
 
 - `number`, `string`, `boolean`, and `void`.
+- Nullable variants using the Java wrapper for primitives and `String` for strings.
+- Bound record classes.
+- Bound native types such as `TjArray` and `TjMap`.
+
+The host signature mapping is checked at compile time. A mismatch between the TypeJava type and the
+Java interface method is a compile error, not a runtime surprise.
+
+### Record rules
+
+- The record and all enclosing classes must be public.
+- The record must not declare type parameters.
+- Record component names become TypeJava field names.
+- Bound records must have unique simple names; the simple name is the TypeJava type name.
