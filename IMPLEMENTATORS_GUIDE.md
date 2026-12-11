@@ -174,3 +174,11 @@ ProgramInstance instance = program.instantiate();
 LogApi api = instance.exports(LogApi.class);
 Payload result = api.analyzeLog(new Payload(0));
 
+Object dynamic = instance.invoke("analyzeLog", new Payload(1));
+```
+
+`exports(LogApi.class)` returns a JDK proxy. Every abstract method on the interface must have a
+matching exported function with a compatible name, arity, and host signature. The proxy call is
+not cached; each method call goes through the same invocation path as `invoke`.
+
+`program.exports()` returns a map of exported names to `ExportSignature` values. This is useful for
