@@ -274,3 +274,16 @@ Environment environment = TypeJava.environment().bind(counter).build();
 ```
 
 ```ts
+const counter: Counter = Counter.create();
+counter.add(2);
+counter.add(3);
+console.log(counter.value());
+```
+
+### Native type definitions
+
+`NativeType.of(name, hostClass)` creates a definition. The name is the TypeJava name and must be a
+valid identifier.
+
+- `typeParameters("T", ...)` declares generic parameters.
+- `factory(name, descriptor, returnType)` declares a zero-argument factory callable as
