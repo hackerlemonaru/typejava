@@ -218,3 +218,11 @@ Annotate a record component with `@MaybeNull` to map a reference component to `T
 ```java
 public record Labeled(double value, @MaybeNull String label) {}
 ```
+
+Primitive components cannot use `@MaybeNull`. For record components, `Double` and `Boolean` are
+treated as non-null unless annotated; the annotation is what makes them nullable.
+
+Source redeclaration of a bound record, when used, must match the record order-independently: same
+field set, same types, and `readonly` on every field.
+
+### Boundary validation
