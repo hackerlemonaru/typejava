@@ -264,3 +264,13 @@ public final class Counter {
 ```
 
 ```java
+NativeType counter =
+    NativeType.of("Counter", Counter.class)
+        .factory("create", "()Lcom/example/Counter;", "Counter")
+        .instanceMethod("add", "(D)V", "void", "number")
+        .instanceMethod("value", "()D", "number");
+
+Environment environment = TypeJava.environment().bind(counter).build();
+```
+
+```ts
