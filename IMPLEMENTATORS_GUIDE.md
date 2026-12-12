@@ -226,3 +226,18 @@ Source redeclaration of a bound record, when used, must match the record order-i
 field set, same types, and `readonly` on every field.
 
 ### Boundary validation
+
+At an exported function entry point:
+
+- Non-null `String` parameters are checked.
+- Non-null record parameters are checked recursively.
+- Nullable records and strings are allowed to be null.
+- Non-null native parameters, including `TjArray` and `TjMap`, are checked for the outer reference,
+  but their contents are not inspected.
+- Exported return values are not deeply validated by generated code.
+
+The nested checks exist because Java records can contain nulls that TypeJava's type system says are
+impossible. A failure is an `IllegalArgumentException` that includes the parameter or component
+path. Treat a boundary failure as a host integration error.
+
+## Custom native types
