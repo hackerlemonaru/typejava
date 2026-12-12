@@ -255,3 +255,12 @@ public final class Counter {
 
   public void add(double amount) {
     value += amount;
+  }
+
+  public double value() {
+    return value;
+  }
+}
+```
+
+```java
