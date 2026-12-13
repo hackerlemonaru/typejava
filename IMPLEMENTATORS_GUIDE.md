@@ -314,3 +314,18 @@ the environment in the TypeJava parameter type list:
 NativeType.of("Host", Host.class)
     .staticMethod(
         "print",
+        "(Lcc/kilonode/typejava/Environment;Ljava/lang/String;)V",
+        "void",
+        "string");
+```
+
+The built-in `TjArray` and `TjMap` definitions in `Environment` are complete examples of factories,
+instance methods, generic parameters, and type variables.
+
+## TypeScript declarations
+
+`Environment.typeScriptDeclarations()` generates an ambient `.d.ts` file from the environment:
+
+```java
+Files.writeString(Path.of("typejava.d.ts"), environment.typeScriptDeclarations());
+```
