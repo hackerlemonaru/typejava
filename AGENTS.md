@@ -11,3 +11,14 @@ details here.
 
 ## Documentation
 
+- `README.md` — who TypeJava is for, the short pitch, install, and links to the guides.
+- `TJ_GUIDE.md` — language syntax, type system, nulls, objects, collections, and TypeScript
+  differences. Assumes some TypeScript familiarity.
+- `IMPLEMENTATORS_GUIDE.md` — Java embedding, compile/instantiate lifecycle, exports, record
+  bindings, native types, declaration generation, and boundary semantics.
+- `benchmarks/README.md` — workload, methodology, current results, and benchmark commands.
+- `AGENTS.md` — build, test, release, CI, architecture, and maintainer constraints.
+
+Do not grow `README.md` into a language or integration manual; extend the appropriate guide instead.
+
+## Modules
