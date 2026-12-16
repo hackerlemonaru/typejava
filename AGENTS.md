@@ -22,3 +22,10 @@ details here.
 Do not grow `README.md` into a language or integration manual; extend the appropriate guide instead.
 
 ## Modules
+
+- `:lib` — compiler, runtime, and public `TypeJava` compile/run API. This is the only published
+  module.
+- `:cli` — command-line entry point, thin CLI jar, and self-contained fat jar. Depends on `:lib`.
+- `:examples` — runnable public-API demos. Depends only on `:lib`.
+- `:benchmarks` — JMH harness comparing TypeJava with plain Java, Groovy, BeanShell, and Rhino.
+  Depends on `:lib` plus benchmark-only language runtimes.
