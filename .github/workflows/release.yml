@@ -52,3 +52,16 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/daemon
             ~/.gradle/native
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/build.gradle.kts', 'settings.gradle.kts', 'gradle.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Build and publish package
+        run: >-
+          nix develop --command gradle --no-daemon build :lib:publish
+          -Pversion="$VERSION"
+
+      - name: Create GitHub release
+        shell: bash
+        run: |
+          mkdir -p build/release-assets
