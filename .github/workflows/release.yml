@@ -41,3 +41,8 @@ jobs:
           if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
             echo "::error::Release tag '$tag' must point to a commit on main"
             exit 1
+          fi
+          echo "Releasing $version from $GITHUB_SHA"
+
+      - uses: cachix/install-nix-action@v31
+
