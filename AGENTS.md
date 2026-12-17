@@ -43,3 +43,14 @@ Use the Nix dev shell:
 nix develop --command gradle check
 nix develop --command gradle build
 ```
+
+`build` runs all module tests, produces the thin library jar, sources/javadoc jars, and the fat CLI
+jar.
+
+Run the CLI:
+
+```bash
+nix develop --command gradle :cli:run --args="path/to/script.tj"
+```
+
+Run all examples:
