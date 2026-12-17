@@ -59,3 +59,18 @@ Run all examples:
 nix develop --command gradle :examples:run
 ```
 
+Run one example:
+
+```bash
+nix develop --command gradle :examples:run --args="objects"
+```
+
+Run the JMH benchmarks (compilation is excluded; see `benchmarks/README.md`):
+
+```bash
+nix develop --command gradle :benchmarks:jmh
+```
+
+Run a single benchmark:
+
+```bash
