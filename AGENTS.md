@@ -54,3 +54,8 @@ nix develop --command gradle :cli:run --args="path/to/script.tj"
 ```
 
 Run all examples:
+
+```bash
+nix develop --command gradle :examples:run
+```
+
