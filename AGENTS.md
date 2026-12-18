@@ -136,3 +136,8 @@ git push origin typejava-v0.2.0
 
 Prerelease versions create prerelease GitHub Releases. Do not move or reuse a published tag.
 Never run bare root `publish`; publish `:lib:publish` explicitly.
+
+GitHub Packages requires authentication even for public Maven packages, using a classic PAT with
+`read:packages`. Maven Central is the intended future path for credential-free consumption.
+
+The Gradle publishing repository is only configured when `GITHUB_REPOSITORY` and `GITHUB_TOKEN` are
