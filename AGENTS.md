@@ -126,3 +126,13 @@ git tag typejava-v0.2.0
 git push origin typejava-v0.2.0
 ```
 
+`.github/workflows/release.yml`:
+
+1. Validates the tag against `typejava-vX.Y.Z`.
+2. Requires the tagged commit to be on `main`.
+3. Runs `gradle build :lib:publish -Pversion=<version>`.
+4. Publishes only `cc.kilonode:typejava:<version>` to GitHub Packages.
+5. Creates a GitHub Release with the thin/sources/javadoc/CLI jars plus `SHA256SUMS`.
+
+Prerelease versions create prerelease GitHub Releases. Do not move or reuse a published tag.
+Never run bare root `publish`; publish `:lib:publish` explicitly.
