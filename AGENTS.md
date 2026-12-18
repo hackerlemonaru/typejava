@@ -141,3 +141,17 @@ GitHub Packages requires authentication even for public Maven packages, using a 
 `read:packages`. Maven Central is the intended future path for credential-free consumption.
 
 The Gradle publishing repository is only configured when `GITHUB_REPOSITORY` and `GITHUB_TOKEN` are
+present and the version is not a `-SNAPSHOT`. This prevents accidental snapshot publishing.
+
+## Architecture
+
+- `:lib` `lexer/`, `parser/`, `ast/` — front end
+- `:lib` `checker/` — nominal type checking, null narrowing, resolved symbols/types, record
+  bindings, and export signature validation
+- `:lib` `codegen/` — ASM generation; object types get an abstract base class per nominal type and
+  a subclass per method-bearing object-literal site; record-bound types use the host record class;
+  generated programs are instance-based with isolated top-level state
+- `:lib` `runtime/` — `Console`, `TjArray`, `TjMap`, `Boundary`, and value formatting
+- `:lib` `TypeJava` / `CompiledProgram` / `ProgramInstance` — public `compile`/`run`/`runFile`,
+  `instantiate`, and exported-function bridge API plus the generated classloader
+- `:lib` `Environment` — `Io`, native types, record bindings, expected export interfaces, and
