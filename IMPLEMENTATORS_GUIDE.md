@@ -329,3 +329,138 @@ instance methods, generic parameters, and type variables.
 ```java
 Files.writeString(Path.of("typejava.d.ts"), environment.typeScriptDeclarations());
 ```
+
+The generated file contains:
+
+- Native types as interfaces, plus a companion `declare const` for static methods and factories.
+- Bound records as readonly interfaces.
+- Export interfaces from `exports(...)`.
+
+Generic native types keep their type parameters. For example, the standard array produces:
+
+```ts
+interface TjArray<T> {
+  size(): number;
+  get(arg0: number): T;
+  add(arg0: T): void;
+}
+
+declare const TjArray: {
+  create<T>(): TjArray<T>;
+};
+```
+
+The declarations describe the environment, not type aliases declared only inside a script. Bind a
+record or native type if TypeScript tooling needs to know about it.
+
+### Nullability in declarations
+
+Java erasure and `String` cannot express whether a reference was nullable. For export interfaces:
+
+- `@MaybeNull` on a parameter or method return adds `| null`.
+- `Double` and `Boolean` are emitted as nullable numbers and booleans.
+- `@MaybeNull` on interface methods is a declaration hint. It does not change runtime validation.
+
+Generic arguments on export interface methods are erased, so they appear as `unknown`:
+
+```ts
+interface ArrayApi {
+  numbers(): TjArray<unknown>;
+  size(arg0: TjArray<unknown>): number;
+}
+```
+
+### Monaco and other TypeScript tooling
+
+The output is an ambient declaration file, so it can be included directly in a TypeScript project or
+loaded into Monaco:
+
+```ts
+fetch("/typejava.d.ts")
+    .then((response) => response.text())
+    .then((declarations) => {
+      monaco.languages.typescript.typescriptDefaults.addExtraLib(
+          declarations,
+          "file:///typejava.d.ts"
+      );
+    });
+```
+
+The declarations give TypeScript-powered completion and diagnostics access to TypeJava types. They
+do not make Monaco parse `.tj` files by themselves; a TypeJava language contribution still needs
+tokens, bracket rules, and a way to route the file to a language service.
+
+For a `tsconfig`, include the file normally:
+
+```json
+{
+  "include": ["src/**/*.ts", "typejava.d.ts"]
+}
+```
+
+## Semantics at the boundary
+
+### Nominal types
+
+Object types are nominal. A Java record becomes one named TypeJava type. Two records or object types
+with identical fields are not interchangeable. When crossing the boundary, use the bound record
+class or native type the script expects; do not rely on structural shape.
+
+### Immutability
+
+- `readonly` is a compile-time TypeJava check and is shallow.
+- `const` prevents rebinding a variable, not mutating an object.
+- `TjArray` and `TjMap` are mutable.
+- Java records are immutable in practice because their components are final.
+- Returned or passed arrays and maps are the same mutable runtime objects, not copies.
+
+If scripts must not mutate host collections, expose a read-only native wrapper instead of giving
+them a mutable type.
+
+### Numbers
+
+Every TypeJava `number` is a JVM `double`.
+
+- Export interface methods use `double` for non-null numbers and `Double` for nullable numbers.
+- Record components may use `double` or `int`; both appear as TypeJava `number`.
+- There is no integer, long, float, or big-decimal distinction in the language.
+- Whole-number doubles are formatted without a decimal suffix by `console.log`.
+
+### Top-level state
+
+Top-level variables are instance fields. `CompiledProgram.instantiate()` creates fresh state.
+There are no process-wide TypeJava globals. Functions and object methods can read and mutate
+top-level state within their instance.
+
+### Equality
+
+- Numbers and booleans compare by value.
+- Strings compare by value.
+- Nullable values can be compared with `null`.
+- Java records compare using the record's generated `equals`.
+- Ordinary TypeJava object literals have no generated `equals` override and compare by identity.
+
+### Closures and function values
+
+There are no closures or first-class functions. A top-level function cannot capture local variables.
+Object methods are the only way to attach behavior to data, and methods cannot be extracted as
+values. Design host APIs around direct function and method calls.
+
+### Exceptions
+
+TypeJava has no language-level exceptions, `throw`, or `try` / `catch`.
+
+- Compile failures throw `LexerException`, `ParseException`, or `CheckException`.
+- Runtime exceptions from generated code and native methods escape to the caller.
+- Checked exceptions thrown by native methods are wrapped in `RuntimeException` by the invocation
+  bridge.
+
+### Fail-fast compilation
+
+Compilation stops at the first lexical, syntax, or type error. There is no error recovery and there
+are no warnings. Compile before serving traffic, and treat a compile failure as a configuration
+error for the script or rule set.
+
+## Maintenance
+
+Build, test, release, CI, and benchmark commands are in [AGENTS.md](AGENTS.md).
