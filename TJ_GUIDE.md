@@ -10,3 +10,11 @@ to JVM bytecode. There is no browser runtime, module loader, `undefined`, or pro
 
 Here is a small but complete TypeJava program. It declares nominal object types, uses a nullable
 number and `TjArray`, implements an object method with `this`, mutates program state in a `while`
+loop, and builds a result:
+
+```ts
+type Item = {
+  readonly name: string;
+  readonly quantity: number | null;
+};
+
