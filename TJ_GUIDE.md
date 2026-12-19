@@ -18,3 +18,14 @@ type Item = {
   readonly quantity: number | null;
 };
 
+type Report = {
+  total: number;
+  missing: TjArray<string>;
+};
+
+type Builder = {
+  build: (this: Builder, items: TjArray<Item>) => Report;
+};
+
+const builder: Builder = {
+  build(this: Builder, items: TjArray<Item>): Report {
