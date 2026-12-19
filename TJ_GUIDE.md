@@ -1,0 +1,12 @@
+# The TypeJava Guide
+
+This guide teaches the TypeJava language. It assumes you have written some TypeScript or another
+C-like typed language, so it focuses on what TypeJava supports and where it deliberately differs.
+
+TypeJava is not JavaScript and is not a TypeScript implementation. It compiles a single source file
+to JVM bytecode. There is no browser runtime, module loader, `undefined`, or prototype chain.
+
+## A complete program
+
+Here is a small but complete TypeJava program. It declares nominal object types, uses a nullable
+number and `TjArray`, implements an object method with `this`, mutates program state in a `while`
