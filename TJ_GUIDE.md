@@ -40,3 +40,9 @@ const builder: Builder = {
 
       if (item.quantity == null) {
         report.missing.add(item.name);
+      } else {
+        report.total = report.total + item.quantity;
+      }
+
+      i = i + 1;
+    }
