@@ -46,3 +46,16 @@ const builder: Builder = {
 
       i = i + 1;
     }
+
+    return report;
+  }
+};
+
+const items: TjArray<Item> = TjArray.create();
+items.add({ name: "bolts", quantity: 12 });
+items.add({ name: "nuts", quantity: null });
+
+const report: Report = builder.build(items);
+console.log("total:", report.total);
+console.log("missing:", report.missing.size());
+```
