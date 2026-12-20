@@ -69,3 +69,14 @@ A TypeJava program contains top-level declarations and statements:
 
 ```ts
 type Message = {
+  readonly text: string;
+};
+
+const message: Message = { text: "hello" };
+
+function render(value: Message): string {
+  return "[" + value.text + "]";
+};
+
+console.log(render(message));
+```
