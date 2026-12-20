@@ -29,3 +29,14 @@ type Builder = {
 
 const builder: Builder = {
   build(this: Builder, items: TjArray<Item>): Report {
+    const report: Report = {
+      total: 0,
+      missing: TjArray.create()
+    };
+
+    let i: number = 0;
+    while (i < items.size()) {
+      const item: Item = items.get(i);
+
+      if (item.quantity == null) {
+        report.missing.add(item.name);
