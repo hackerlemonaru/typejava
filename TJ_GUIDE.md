@@ -59,3 +59,13 @@ const report: Report = builder.build(items);
 console.log("total:", report.total);
 console.log("missing:", report.missing.size());
 ```
+
+The rest of this guide explains the pieces used above, then calls out the semantic differences from
+TypeScript.
+
+## A program is a single file
+
+A TypeJava program contains top-level declarations and statements:
+
+```ts
+type Message = {
