@@ -94,3 +94,16 @@ fail-fast: the first lexical, syntax, or type error stops compilation.
 - Comments use `//` for one line and `/* ... */` for blocks.
 - Strings use double quotes only. Single quotes and backticks are errors. The usual escapes such as
   `\"`, `\\`, `\n`, `\t`, and `\u0041` are supported.
+- Numbers are written as digits with an optional decimal part, for example `42` or `12.5`. They are
+  always represented as JVM `double`; there is no separate integer type. Hex literals, exponents,
+  and numeric separators are not supported.
+- `true`, `false`, and `null` are literals.
+- Statements and declarations end with semicolons. This is not optional. Control-flow blocks do not
+  take a semicolon after the closing brace, but function declarations and type aliases do.
+
+## Types
+
+The primitive types are `number`, `string`, `boolean`, and `void`. `void` is a return type, not a
+storable value type. `null` is a literal and a type only in the nullable form described below.
+
+Every variable, parameter, and return type is written explicitly. Type annotations and type
