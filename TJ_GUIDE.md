@@ -139,3 +139,17 @@ generic function inference.
 An object type declares fields and, optionally, function-typed fields:
 
 ```ts
+type User = {
+  name: string;
+  score: number | null;
+};
+
+type Scoreboard = {
+  summarize: (this: Scoreboard, user: User) => string;
+};
+```
+
+Object types are nominal. Two separately declared types with identical fields are not
+interchangeable, unlike TypeScript's structural typing:
+
+```ts
