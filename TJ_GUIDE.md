@@ -127,3 +127,15 @@ type Box<T> = {
   value: T;
 };
 
+type Registry<T> = TjMap<string, TjArray<T>>;
+```
+
+Generic parameters are allowed on type declarations only. Functions and methods cannot declare
+their own type parameters. Type arguments must be written explicitly at each use; there is no
+generic function inference.
+
+### Object types are nominal
+
+An object type declares fields and, optionally, function-typed fields:
+
+```ts
