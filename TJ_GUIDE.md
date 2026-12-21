@@ -107,3 +107,11 @@ The primitive types are `number`, `string`, `boolean`, and `void`. `void` is a r
 storable value type. `null` is a literal and a type only in the nullable form described below.
 
 Every variable, parameter, and return type is written explicitly. Type annotations and type
+arguments are never inferred except for native factory calls such as `TjArray.create()`, which
+require a contextual type.
+
+### Type aliases
+
+`type` gives a name to another type:
+
+```ts
