@@ -80,3 +80,17 @@ function render(value: Message): string {
 
 console.log(render(message));
 ```
+
+All type declarations, functions, variables, and executable statements live in one file. There are
+no imports or language modules; a program has a single compilation unit. The `export` keyword
+exists only to expose a function to the Java host; see the
+[implementor guide](IMPLEMENTATORS_GUIDE.md).
+
+Executable top-level statements run when the program is instantiated or run. Compilation is
+fail-fast: the first lexical, syntax, or type error stops compilation.
+
+## Lexical basics
+
+- Comments use `//` for one line and `/* ... */` for blocks.
+- Strings use double quotes only. Single quotes and backticks are errors. The usual escapes such as
+  `\"`, `\\`, `\n`, `\t`, and `\u0041` are supported.
