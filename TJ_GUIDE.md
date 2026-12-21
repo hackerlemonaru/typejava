@@ -115,3 +115,9 @@ require a contextual type.
 `type` gives a name to another type:
 
 ```ts
+type UserId = string;
+type MaybeName = string | null;
+type Scores = TjMap<string, number>;
+```
+
+Aliases can be generic:
