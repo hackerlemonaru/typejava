@@ -153,3 +153,14 @@ Object types are nominal. Two separately declared types with identical fields ar
 interchangeable, unlike TypeScript's structural typing:
 
 ```ts
+type Left = { value: number; };
+type Right = { value: number; };
+
+const left: Left = { value: 1 };
+const right: Right = left; // error: Left is not Right
+```
+
+An object literal must have a contextual nominal object type, usually from a variable annotation,
+parameter, field, or return position. Every field must be provided, and unknown fields are errors.
+
+An alias that resolves to an object type creates a nominal type. Aliases that resolve to primitives,
