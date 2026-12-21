@@ -121,3 +121,9 @@ type Scores = TjMap<string, number>;
 ```
 
 Aliases can be generic:
+
+```ts
+type Box<T> = {
+  value: T;
+};
+
