@@ -230,3 +230,10 @@ non-null assertion (`!`) operator. The `!` operator is boolean negation only.
 Function types may be used only as the type of an object field, directly or through an alias. They
 use arrow syntax and may declare a `this` parameter first:
 
+```ts
+type Counter = {
+  value: number;
+  increment: (this: Counter) => number;
+};
+
+type Adder = {
