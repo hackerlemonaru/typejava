@@ -215,3 +215,9 @@ function describe(level: number | null): string {
   }
 
   return "level " + level;
+};
+```
+
+The checker narrows `T | null` to `T` inside `if (value != null)` and after an early
+`if (value == null) { return ...; }`. The same narrowing works for fields. Narrowing is forgotten
+after an assignment, and field narrowing is forgotten after calls that could mutate the object.
