@@ -221,3 +221,12 @@ function describe(level: number | null): string {
 The checker narrows `T | null` to `T` inside `if (value != null)` and after an early
 `if (value == null) { return ...; }`. The same narrowing works for fields. Narrowing is forgotten
 after an assignment, and field narrowing is forgotten after calls that could mutate the object.
+
+Use `== null` and `!= null`. There is no optional chaining (`?.`), nullish coalescing (`??`), or
+non-null assertion (`!`) operator. The `!` operator is boolean negation only.
+
+### Function types
+
+Function types may be used only as the type of an object field, directly or through an alias. They
+use arrow syntax and may declare a `this` parameter first:
+
