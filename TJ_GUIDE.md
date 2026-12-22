@@ -174,3 +174,14 @@ function xOf(point: { x: number; }): number {
 };
 
 console.log(xOf({ x: 4 }));
+```
+
+The inline shape is still resolved as a nominal type internally.
+
+### Readonly fields
+
+Fields can be marked `readonly`:
+
+```ts
+type Point = {
+  readonly id: string;
