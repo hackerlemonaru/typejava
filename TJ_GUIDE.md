@@ -203,3 +203,8 @@ general union, or intersection type.
 type Log = {
   readonly level: number | null;
   readonly message: string;
+};
+```
+
+You must check for null before using a nullable value:
+
