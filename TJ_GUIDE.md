@@ -208,3 +208,10 @@ type Log = {
 
 You must check for null before using a nullable value:
 
+```ts
+function describe(level: number | null): string {
+  if (level == null) {
+    return "unknown";
+  }
+
+  return "level " + level;
