@@ -164,3 +164,13 @@ An object literal must have a contextual nominal object type, usually from a var
 parameter, field, or return position. Every field must be provided, and unknown fields are errors.
 
 An alias that resolves to an object type creates a nominal type. Aliases that resolve to primitives,
+collections, nullable types, or other non-object types are transparent aliases.
+
+Inline object types are allowed where a type is expected:
+
+```ts
+function xOf(point: { x: number; }): number {
+  return point.x;
+};
+
+console.log(xOf({ x: 4 }));
