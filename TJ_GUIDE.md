@@ -185,3 +185,9 @@ Fields can be marked `readonly`:
 ```ts
 type Point = {
   readonly id: string;
+  x: number;
+  y: number;
+};
+```
+
+`readonly` is checked at compile time. It prevents assigning to that field, but it does not freeze
