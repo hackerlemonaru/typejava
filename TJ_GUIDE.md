@@ -191,3 +191,15 @@ type Point = {
 ```
 
 `readonly` is checked at compile time. It prevents assigning to that field, but it does not freeze
+the object and is not deep. A `readonly` field can still reference a mutable object. As with
+TypeScript, `readonly` is shallow.
+
+### Nullability
+
+The only union form is nullable: `T | null`. There is no `undefined`, optional-property syntax,
+general union, or intersection type.
+
+```ts
+type Log = {
+  readonly level: number | null;
+  readonly message: string;
