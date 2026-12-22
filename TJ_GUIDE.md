@@ -237,3 +237,10 @@ type Counter = {
 };
 
 type Adder = {
+  add: (left: number, right: number) => number;
+};
+```
+
+Parameter names in a function type are documentation; implementations choose their own names. If
+the function type declares `this: SomeType`, the implementation must declare a matching `this`
+parameter first.
