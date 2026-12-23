@@ -244,3 +244,17 @@ type Adder = {
 Parameter names in a function type are documentation; implementations choose their own names. If
 the function type declares `this: SomeType`, the implementation must declare a matching `this`
 parameter first.
+
+Functions are not first-class values. You cannot store a function in a variable, pass it as an
+argument, or return it. Function types describe object methods that are called directly.
+
+## Variables and scope
+
+Declare variables with `let` or `const`. Both require an explicit type and an initializer:
+
+```ts
+let total: number = 0;
+const label: string = "total";
+
+total = total + 1;
+label = "other"; // error: cannot assign to constant
