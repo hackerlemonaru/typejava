@@ -58,3 +58,11 @@ jobs:
 
       - name: Build and publish package
         run: >-
+          nix develop --command gradle --no-daemon build :lib:publish
+          -Pversion="$VERSION"
+
+      - name: Create GitHub release
+        shell: bash
+        run: |
+          mkdir -p build/release-assets
+          cp \
