@@ -92,3 +92,6 @@ jobs:
             "typejava-$VERSION-all.jar" \
             SHA256SUMS \
             --title "TypeJava $VERSION" \
+            --generate-notes \
+            --verify-tag \
+            "${prerelease[@]}"
