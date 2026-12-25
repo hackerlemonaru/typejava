@@ -71,3 +71,16 @@ jobs:
             "lib/build/libs/typejava-$VERSION-javadoc.jar" \
             "cli/build/libs/typejava-$VERSION-all.jar" \
             build/release-assets/
+          cd build/release-assets
+
+          sha256sum \
+            "typejava-$VERSION.jar" \
+            "typejava-$VERSION-sources.jar" \
+            "typejava-$VERSION-javadoc.jar" \
+            "typejava-$VERSION-all.jar" \
+            > SHA256SUMS
+
+          prerelease=()
+          if [[ "$VERSION" == *-* ]]; then
+            prerelease+=(--prerelease)
+          fi
