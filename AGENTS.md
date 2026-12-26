@@ -7,3 +7,11 @@ pipeline is lexer -> parser -> checker -> ASM code generator -> generated classl
 
 Keep `README.md` a short user-facing landing page. Put language semantics in `TJ_GUIDE.md`, Java
 integration and tooling in `IMPLEMENTATORS_GUIDE.md`, and development, release, CI, and maintenance
+details here.
+
+## Documentation
+
+- `README.md` — who TypeJava is for, the short pitch, install, and links to the guides.
+- `TJ_GUIDE.md` — language syntax, type system, nulls, objects, collections, and TypeScript
+  differences. Assumes some TypeScript familiarity.
+- `IMPLEMENTATORS_GUIDE.md` — Java embedding, compile/instantiate lifecycle, exports, record
