@@ -66,3 +66,16 @@ nix develop --command gradle :examples:run --args="objects"
 ```
 
 Run the JMH benchmarks (compilation is excluded; see `benchmarks/README.md`):
+
+```bash
+nix develop --command gradle :benchmarks:jmh
+```
+
+Run a single benchmark:
+
+```bash
+nix develop --command gradle :benchmarks:jmh --args="LogClassificationBenchmark.typeJava"
+```
+
+Update lexer snapshots when token output intentionally changes:
+
