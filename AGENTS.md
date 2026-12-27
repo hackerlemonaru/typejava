@@ -115,3 +115,15 @@ snapshot-building or snapshot-publishing workflows.
 
 ## Releases
 
+Only tagged commits are published. Internal release rule: **no snapshots, no per-commit packages,
+no untagged releases.**
+
+Tag format: `typejava-vX.Y.Z` (full SemVer; prerelease suffixes are allowed, e.g.
+`typejava-v0.2.0-rc.1`).
+
+```bash
+git tag typejava-v0.2.0
+git push origin typejava-v0.2.0
+```
+
+`.github/workflows/release.yml`:
