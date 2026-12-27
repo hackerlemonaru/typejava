@@ -109,3 +109,9 @@ Version resolution:
 
 ## CI
 
+`.github/workflows/ci.yml` runs on pull requests and pushes to `main` only. It runs
+`gradle --no-daemon build`, caches Gradle state, and cancels superseded runs. There are no
+snapshot-building or snapshot-publishing workflows.
+
+## Releases
+
