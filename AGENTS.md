@@ -36,3 +36,9 @@ BeanShell, and Rhino must stay `implementation` dependencies of `:benchmarks` an
 in `:lib` or its published POM.
 
 ## Commands
+
+Use the Nix dev shell:
+
+```bash
+nix develop --command gradle check
+nix develop --command gradle build
