@@ -161,3 +161,14 @@ present and the version is not a `-SNAPSHOT`. This prevents accidental snapshot 
 - `:benchmarks` — precompiles/parses every language workload in JMH setup so script compilation is
   never measured; compares Java, TypeJava, Groovy, BeanShell, and Rhino on the same business rules
 
+## Constraints
+
+- Java 21.
+- Nominal object types; no structural assignability for named types.
+- Only nullable unions: `T | null`.
+- Generics: type declarations and explicit type arguments only.
+- No imports/modules, exceptions, inheritance, overloads, lambdas/first-class functions,
+  array/map literals, optional properties, `undefined`, general unions, type switches, or generic
+  functions/methods.
+- Compilation is fail-fast; no error recovery or warnings.
+- Examples must not depend on test fixtures or compiler internals.
