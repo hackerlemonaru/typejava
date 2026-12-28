@@ -156,3 +156,8 @@ present and the version is not a `-SNAPSHOT`. This prevents accidental snapshot 
   `instantiate`, and exported-function bridge API plus the generated classloader
 - `:lib` `Environment` — `Io`, native types, record bindings, expected export interfaces, and
   TypeScript declaration generation
+- `:cli` `Main` — argument parsing, file execution, usage, and exit codes
+- `:examples` `Main` — loads `.tj` resources and demonstrates only the public `TypeJava` API
+- `:benchmarks` — precompiles/parses every language workload in JMH setup so script compilation is
+  never measured; compares Java, TypeJava, Groovy, BeanShell, and Rhino on the same business rules
+
