@@ -14,3 +14,17 @@ TypeJava requires Java 21. The published coordinates are:
 ```text
 cc.kilonode:typejava:<version>
 ```
+
+See [Install](README.md#install) in the README for Gradle, GitHub Packages authentication, and the
+CLI jar. This guide starts with the Java API.
+
+## Compile and run
+
+The simplest entry point is:
+
+```java
+TypeJava.run("console.log(\"hello\");", Environment.standard());
+```
+
+`Environment.standard()` binds `TjArray` and `TjMap` and writes `console.log` output to
+`System.out`. Build a custom environment when you need different output, records, export contracts,
