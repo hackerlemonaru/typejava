@@ -43,3 +43,16 @@ Environment environment =
         .io(
             new Io() {
               @Override
+              public void println(String line) {
+                lines.add(line);
+              }
+            })
+        .withStd()
+        .build();
+
+TypeJava.run("console.log(\"hello\", 42);", environment);
+```
+
+`withStd()` is shorthand for `withArray().withMap()`. Without it, `TjArray` and `TjMap` are unknown
+types. `withArray()` and `withMap()` can be used separately.
+
