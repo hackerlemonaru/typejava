@@ -126,3 +126,9 @@ Java into a program instance.
 
 ### Java records as TypeJava types
 
+Bind a Java record with `record(Class<?>)`:
+
+```java
+public record Payload(double incrementMe) {}
+
+public interface LogApi {
