@@ -132,3 +132,13 @@ Bind a Java record with `record(Class<?>)`:
 public record Payload(double incrementMe) {}
 
 public interface LogApi {
+  Payload analyzeLog(Payload payload);
+
+  double invocationCount();
+}
+```
+
+```java
+Environment environment =
+    TypeJava.environment()
+        .record(Payload.class)
