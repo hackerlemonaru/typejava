@@ -185,3 +185,13 @@ not cached; each method call goes through the same invocation path as `invoke`.
 diagnostics or building dynamic adapters.
 
 ### Export contracts
+
+`exports(Class<?>...)` records expected interfaces. During compilation, every abstract method in the
+interface must have a matching `export function`; otherwise compilation fails. Extra exported
+functions are allowed.
+
+Exported functions must use types that can cross the host boundary:
+
+- `number`, `string`, `boolean`, and `void`.
+- Nullable variants using the Java wrapper for primitives and `String` for strings.
+- Bound record classes.
