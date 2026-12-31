@@ -153,3 +153,13 @@ without declaring it:
 let invocations: number = 0;
 
 export function analyzeLog(payload: Payload): Payload {
+  invocations = invocations + 1;
+  return { incrementMe: payload.incrementMe + 1 };
+};
+
+export function invocationCount(): number {
+  return invocations;
+};
+```
+
+The source may also redeclare the record as an identical readonly object type. A different
