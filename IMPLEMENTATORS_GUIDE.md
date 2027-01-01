@@ -227,3 +227,9 @@ field set, same types, and `readonly` on every field.
 
 ### Boundary validation
 
+At an exported function entry point:
+
+- Non-null `String` parameters are checked.
+- Non-null record parameters are checked recursively.
+- Nullable records and strings are allowed to be null.
+- Non-null native parameters, including `TjArray` and `TjMap`, are checked for the outer reference,
