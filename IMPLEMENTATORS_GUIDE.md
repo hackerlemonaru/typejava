@@ -271,3 +271,8 @@ NativeType counter =
         .instanceMethod("value", "()D", "number");
 
 Environment environment = TypeJava.environment().bind(counter).build();
+```
+
+```ts
+const counter: Counter = Counter.create();
+counter.add(2);
