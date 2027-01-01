@@ -245,3 +245,16 @@ path. Treat a boundary failure as a host integration error.
 A native type exposes an existing Java class to TypeJava. Native types are how `TjArray`, `TjMap`,
 and your own standard-library-like APIs are bound.
 
+```java
+public final class Counter {
+  private double value;
+
+  public static Counter create() {
+    return new Counter();
+  }
+
+  public void add(double amount) {
+    value += amount;
+  }
+
+  public double value() {
