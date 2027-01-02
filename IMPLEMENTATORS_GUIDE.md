@@ -308,3 +308,13 @@ around. Bind a native type before compiling; definitions are immutable once reso
 
 If a JVM method starts with an `Environment` parameter, the runtime injects the active environment
 automatically. Such a descriptor starts with `(Lcc/kilonode/typejava/Environment;`. Do not include
+the environment in the TypeJava parameter type list:
+
+```java
+NativeType.of("Host", Host.class)
+    .staticMethod(
+        "print",
+        "(Lcc/kilonode/typejava/Environment;Ljava/lang/String;)V",
+        "void",
+        "string");
+```
